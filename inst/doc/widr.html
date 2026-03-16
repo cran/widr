@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>widr</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">widr</h1>
+
+
+
+<p><strong>widr</strong> provides direct API access to the <a href="https://wid.world">World Inequality Database</a> (WID) from R. It
+offers validated variable codes, structured downloads as standard data
+frames, and helpers for currency conversion, inequality measurement, and
+plotting. Independent implementation, unaffiliated with the World
+Inequality Lab (WIL) or the Paris School of Economics. Data are sourced
+from WID and maintained by WIL.</p>
+<div id="installation" class="section level2">
+<h2>Installation</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;widr&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="co"># Development version</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;cherylisabella/widr&quot;</span>)</span></code></pre></div>
+</div>
+<div id="variable-codes" class="section level2">
+<h2>Variable codes</h2>
+<p>WID variables follow a four-part grammar:</p>
+<pre><code>&lt;type:1&gt; &lt;concept:5-6&gt; [&lt;age:3&gt;] [&lt;pop:1&gt;]</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Width</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>type</code></td>
+<td>1 letter</td>
+<td><code>s</code></td>
+<td>share</td>
+</tr>
+<tr class="even">
+<td><code>concept</code></td>
+<td>5-6 letters</td>
+<td><code>ptinc</code></td>
+<td>pre-tax national income</td>
+</tr>
+<tr class="odd">
+<td><code>age</code></td>
+<td>3 digits</td>
+<td><code>992</code></td>
+<td>adults 20+</td>
+</tr>
+<tr class="even">
+<td><code>pop</code></td>
+<td>1 letter</td>
+<td><code>j</code></td>
+<td>equal-split between spouses</td>
+</tr>
+</tbody>
+</table>
+<p><code>sptinc992j</code> denotes the <strong>share</strong> of
+<strong>pre-tax national income</strong> for <strong>equal-split adults
+aged 20+</strong>.</p>
+<p>The full catalogue is available at <a href="https://wid.world/codes-dictionary/">World Inequality
+Database</a>; widr bundles it as six searchable reference tables.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">wid_search</span>(<span class="st">&quot;national income&quot;</span>)                           <span class="co"># keyword search across concepts</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">wid_decode</span>(<span class="st">&quot;sptinc992j&quot;</span>)                                <span class="co"># parse into components</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">wid_encode</span>(<span class="st">&quot;s&quot;</span>, <span class="st">&quot;ptinc&quot;</span>, <span class="at">age =</span> <span class="st">&quot;992&quot;</span>, <span class="at">pop =</span> <span class="st">&quot;j&quot;</span>)       <span class="co"># build from components</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="fu">wid_is_valid</span>(<span class="at">series_type =</span> <span class="st">&quot;s&quot;</span>, <span class="at">concept =</span> <span class="st">&quot;ptinc&quot;</span>)      <span class="co"># non-throwing validation</span></span></code></pre></div>
+<p>The six reference tables (<code>wid_series_types</code>,
+<code>wid_concepts</code>, <code>wid_ages</code>,
+<code>wid_pop_types</code>, <code>wid_percentiles</code>,
+<code>wid_countries</code>) are lazy-loaded and compiled from the codes
+dictionary by an independent script.</p>
+</div>
+<div id="downloading-data" class="section level2">
+<h2>Downloading data</h2>
+<p><code>download_wid()</code> returns a <code>wid_df</code>, a classed
+<code>data.frame</code> fully compatible with dplyr, ggplot2, and base
+R. At minimum supply <code>indicators</code> or <code>areas</code>; all
+other parameters default to <code>&quot;all&quot;</code> (age to
+<code>&quot;992&quot;</code>, pop to <code>&quot;j&quot;</code>).</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">library</span>(widr)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co"># Top 1% pre-tax income share, United States, 2000-2022</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>top1 <span class="ot">&lt;-</span> <span class="fu">download_wid</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  <span class="at">indicators =</span> <span class="st">&quot;sptinc992j&quot;</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  <span class="at">areas      =</span> <span class="st">&quot;US&quot;</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>  <span class="at">perc       =</span> <span class="st">&quot;p99p100&quot;</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>  <span class="at">years      =</span> <span class="dv">2000</span><span class="sc">:</span><span class="dv">2022</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>)</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>top1</span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; &lt;wid_df&gt;  23 rows | 1 countries | 1 variables</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt;   country   variable percentile year  value age pop</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; 1      US sptinc992j  p99p100   2000  0.168 992   j</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; ...</span></span></code></pre></div>
+<p>Data is retrieved from the WID webservice at
+<code>https://rfap9nitz6.execute-api.eu-west-1.amazonaws.com/prod</code>.</p>
+<div id="multiple-countries-and-percentiles" class="section level3">
+<h3>Multiple countries and percentiles</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>shares <span class="ot">&lt;-</span> <span class="fu">download_wid</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="at">indicators =</span> <span class="st">&quot;sptinc992j&quot;</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="at">areas      =</span> <span class="fu">c</span>(<span class="st">&quot;US&quot;</span>, <span class="st">&quot;FR&quot;</span>, <span class="st">&quot;DE&quot;</span>, <span class="st">&quot;CN&quot;</span>),</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  <span class="at">perc       =</span> <span class="fu">c</span>(<span class="st">&quot;p90p100&quot;</span>, <span class="st">&quot;p99p100&quot;</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="at">years      =</span> <span class="dv">1980</span><span class="sc">:</span><span class="dv">2022</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="excluding-interpolated-points" class="section level3">
+<h3>Excluding interpolated points</h3>
+<p>Many series are linearly interpolated between survey years. Pass
+<code>include_extrapolations = FALSE</code> to retain only directly
+observed observations:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">download_wid</span>(<span class="st">&quot;sptinc992j&quot;</span>, <span class="at">areas =</span> <span class="st">&quot;MZ&quot;</span>, <span class="at">include_extrapolations =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+</div>
+<div id="source-metadata" class="section level3">
+<h3>Source metadata</h3>
+<p><code>metadata = TRUE</code> attaches source and methodological
+documentation as an attribute — the shape of the data frame is
+unchanged:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">download_wid</span>(<span class="st">&quot;sptinc992j&quot;</span>, <span class="at">areas =</span> <span class="st">&quot;US&quot;</span>, <span class="at">metadata =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">attr</span>(result, <span class="st">&quot;wid_meta&quot;</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt;     variable country      source method quality    imputation</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; 1 sptinc992j      US Tax records    DFL    high adjusted surveys</span></span></code></pre></div>
+</div>
+<div id="key-parameters" class="section level3">
+<h3>Key parameters</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>indicators</code></td>
+<td><code>&quot;all&quot;</code></td>
+<td>Variable codes</td>
+</tr>
+<tr class="even">
+<td><code>areas</code></td>
+<td><code>&quot;all&quot;</code></td>
+<td>ISO-2 country / region codes</td>
+</tr>
+<tr class="odd">
+<td><code>years</code></td>
+<td><code>&quot;all&quot;</code></td>
+<td>Integer vector or <code>&quot;all&quot;</code></td>
+</tr>
+<tr class="even">
+<td><code>perc</code></td>
+<td><code>&quot;all&quot;</code></td>
+<td>Percentile codes, e.g. <code>&quot;p99p100&quot;</code></td>
+</tr>
+<tr class="odd">
+<td><code>ages</code></td>
+<td><code>&quot;992&quot;</code></td>
+<td>Three-digit age code</td>
+</tr>
+<tr class="even">
+<td><code>pop</code></td>
+<td><code>&quot;j&quot;</code></td>
+<td>Population unit</td>
+</tr>
+<tr class="odd">
+<td><code>metadata</code></td>
+<td><code>FALSE</code></td>
+<td>Attach source info as <code>attr(., &quot;wid_meta&quot;)</code></td>
+</tr>
+<tr class="even">
+<td><code>include_extrapolations</code></td>
+<td><code>TRUE</code></td>
+<td>Include interpolated points</td>
+</tr>
+<tr class="odd">
+<td><code>cache</code></td>
+<td><code>TRUE</code></td>
+<td>Cache responses to disc</td>
+</tr>
+<tr class="even">
+<td><code>verbose</code></td>
+<td><code>FALSE</code></td>
+<td>Print progress messages</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="tidyverse-integration" class="section level2">
+<h2>Tidyverse integration</h2>
+<p><code>wid_df</code> is a plain <code>data.frame</code> subclass;
+dplyr verbs and ggplot2 work without any unwrapping:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>top1 <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>  <span class="fu">wid_tidy</span>(<span class="at">country_names =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">1990</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(year, value)) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">&quot;#58a6ff&quot;</span>, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">percent_format</span>()) <span class="sc">+</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Top 1% pre-tax income share - United States&quot;</span>,</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><code>wid_tidy()</code> coerces <code>year</code> to integer and
+<code>value</code> to double, and optionally appends
+<code>indicator</code>, <code>series_type</code>,
+<code>type_label</code>, and <code>country_name</code> columns.</p>
+</div>
+<div id="reusable-query-objects" class="section level2">
+<h2>Reusable query objects</h2>
+<p><code>wid_query()</code> builds a query; <code>wid_filter()</code>
+updates it; <code>wid_fetch()</code> executes it. Useful when iterating
+over parameter combinations or embedding in analysis pipelines:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">wid_query</span>(<span class="at">indicators =</span> <span class="st">&quot;sptinc992j&quot;</span>, <span class="at">areas =</span> <span class="fu">c</span>(<span class="st">&quot;US&quot;</span>, <span class="st">&quot;FR&quot;</span>), <span class="at">cache =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">wid_filter</span>(q, <span class="at">years =</span> <span class="dv">2010</span><span class="sc">:</span><span class="dv">2022</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="fu">wid_fetch</span>(q)</span></code></pre></div>
+</div>
+<div id="caching" class="section level2">
+<h2>Caching</h2>
+<p>All responses are cached to disc by default, keyed to the exact query
+parameters and persisting across sessions:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">wid_cache_list</span>()    <span class="co"># list cached queries</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="fu">wid_cache_clear</span>()   <span class="co"># remove all</span></span></code></pre></div>
+</div>
+<div id="currency-conversion" class="section level2">
+<h2>Currency conversion</h2>
+<p>Monetary series (types <code>a</code>, <code>m</code>,
+<code>t</code>) are in local currency at the prior year’s prices.
+<code>wid_convert()</code> fetches the appropriate WID exchange-rate
+series and divides in one step. Dimensionless series (types
+<code>s</code>, <code>g</code>, etc.) pass through unchanged with a
+message.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="co"># Bottom 50% average income, four countries - convert to 2022 USD PPP</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="fu">download_wid</span>(<span class="st">&quot;aptinc992j&quot;</span>, <span class="at">areas =</span> <span class="fu">c</span>(<span class="st">&quot;US&quot;</span>, <span class="st">&quot;FR&quot;</span>, <span class="st">&quot;CN&quot;</span>, <span class="st">&quot;IN&quot;</span>), <span class="at">perc =</span> <span class="st">&quot;p0p50&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="fu">wid_convert</span>(<span class="at">target =</span> <span class="st">&quot;ppp&quot;</span>, <span class="at">base_year =</span> <span class="st">&quot;2022&quot;</span>)</span></code></pre></div>
+<p>Supported targets: <code>&quot;lcu&quot;</code> (no conversion),
+<code>&quot;usd&quot;</code>, <code>&quot;eur&quot;</code>, <code>&quot;gbp&quot;</code>,
+<code>&quot;ppp&quot;</code>, <code>&quot;yppp&quot;</code>.</p>
+</div>
+<div id="inequality-measures" class="section level2">
+<h2>Inequality measures</h2>
+<p>These operate on data already in memory; no additional API calls are
+needed.</p>
+<div id="gini-coefficient" class="section level3">
+<h3>Gini coefficient</h3>
+<p>Requires a share (<code>s</code>) series with contiguous
+<code>pXpY</code> codes covering the full distribution:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>dist <span class="ot">&lt;-</span> <span class="fu">download_wid</span>(<span class="st">&quot;sptinc992j&quot;</span>, <span class="at">areas =</span> <span class="fu">c</span>(<span class="st">&quot;US&quot;</span>, <span class="st">&quot;FR&quot;</span>), <span class="at">perc =</span> <span class="st">&quot;all&quot;</span>,</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>                     <span class="at">years =</span> <span class="dv">1990</span><span class="sc">:</span><span class="dv">2022</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="fu">wid_gini</span>(dist)</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt;   country year  gini</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt; 1      FR 1990 0.411</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt; 2      US 1990 0.453</span></span></code></pre></div>
+</div>
+<div id="top-fractile-share" class="section level3">
+<h3>Top fractile share</h3>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">wid_top_share</span>(dist, <span class="at">top =</span> <span class="fl">0.01</span>)   <span class="co"># top 1%</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">wid_top_share</span>(dist, <span class="at">top =</span> <span class="fl">0.10</span>)   <span class="co"># top 10%</span></span></code></pre></div>
+</div>
+<div id="percentile-ratio" class="section level3">
+<h3>Percentile ratio</h3>
+<p>Requires a threshold (<code>t</code>) series:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>thresh <span class="ot">&lt;-</span> <span class="fu">download_wid</span>(<span class="st">&quot;tptinc992j&quot;</span>, <span class="at">areas =</span> <span class="st">&quot;US&quot;</span>, <span class="at">perc =</span> <span class="st">&quot;all&quot;</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="fu">wid_percentile_ratio</span>(thresh)                                          <span class="co"># P90/P10</span></span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="fu">wid_percentile_ratio</span>(thresh, <span class="at">numerator =</span> <span class="st">&quot;p90&quot;</span>, <span class="at">denominator =</span> <span class="st">&quot;p50&quot;</span>) <span class="co"># P90/P50</span></span></code></pre></div>
+</div>
+</div>
+<div id="plotting" class="section level2">
+<h2>Plotting</h2>
+<p>All plot functions return <code>ggplot</code> objects and accept
+additional layers:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="co"># Time series - one line per country; facet = TRUE for separate panels</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="fu">wid_plot_timeseries</span>(shares,</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="at">country_labels =</span> <span class="fu">c</span>(<span class="at">US =</span> <span class="st">&quot;United States&quot;</span>, <span class="at">FR =</span> <span class="st">&quot;France&quot;</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>                     <span class="at">DE =</span> <span class="st">&quot;Germany&quot;</span>,       <span class="at">CN =</span> <span class="st">&quot;China&quot;</span>))</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a><span class="co"># Cross-country bar chart for a single year</span></span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="fu">wid_plot_compare</span>(shares, <span class="at">year =</span> <span class="dv">2020</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="co"># Lorenz curve</span></span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="fu">wid_plot_lorenz</span>(dist, <span class="at">country =</span> <span class="st">&quot;US&quot;</span>)</span></code></pre></div>
+</div>
+<div id="example" class="section level2">
+<h2>Example</h2>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">library</span>(widr); <span class="fu">library</span>(dplyr); <span class="fu">library</span>(ggplot2)</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="fu">download_wid</span>(</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  <span class="at">indicators =</span> <span class="st">&quot;aptinc992j&quot;</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>  <span class="at">areas      =</span> <span class="fu">c</span>(<span class="st">&quot;US&quot;</span>, <span class="st">&quot;FR&quot;</span>, <span class="st">&quot;CN&quot;</span>, <span class="st">&quot;IN&quot;</span>),</span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>  <span class="at">perc       =</span> <span class="st">&quot;p0p50&quot;</span>,</span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>  <span class="at">years      =</span> <span class="dv">1990</span><span class="sc">:</span><span class="dv">2022</span></span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a>  <span class="fu">wid_convert</span>(<span class="at">target =</span> <span class="st">&quot;ppp&quot;</span>, <span class="at">base_year =</span> <span class="st">&quot;2022&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a>  <span class="fu">wid_tidy</span>(<span class="at">country_names =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(year, value, <span class="at">colour =</span> country_name)) <span class="sc">+</span></span>
+<span id="cb16-12"><a href="#cb16-12" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb16-13"><a href="#cb16-13" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">dollar_format</span>()) <span class="sc">+</span></span>
+<span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">&quot;Bottom 50% average pre-tax income&quot;</span>,</span>
+<span id="cb16-15"><a href="#cb16-15" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">&quot;2022 USD PPP · equal-split adults 20+&quot;</span>,</span>
+<span id="cb16-16"><a href="#cb16-16" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">colour =</span> <span class="cn">NULL</span>)</span></code></pre></div>
+</div>
+<div id="quick-reference" class="section level2">
+<h2>Quick reference</h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>download_wid()</code></td>
+<td>Download data; returns a <code>wid_df</code></td>
+</tr>
+<tr class="even">
+<td><code>wid_decode()</code> / <code>wid_encode()</code></td>
+<td>Parse or build variable codes</td>
+</tr>
+<tr class="odd">
+<td><code>wid_validate()</code> / <code>wid_is_valid()</code></td>
+<td>Validate code components</td>
+</tr>
+<tr class="even">
+<td><code>wid_search()</code></td>
+<td>Keyword search across reference tables</td>
+</tr>
+<tr class="odd">
+<td><code>wid_tidy()</code></td>
+<td>Decode columns, coerce types</td>
+</tr>
+<tr class="even">
+<td><code>wid_convert()</code></td>
+<td>Currency conversion</td>
+</tr>
+<tr class="odd">
+<td><code>wid_metadata()</code></td>
+<td>Retrieve source information</td>
+</tr>
+<tr class="even">
+<td><code>wid_gini()</code></td>
+<td>Gini coefficient</td>
+</tr>
+<tr class="odd">
+<td><code>wid_top_share()</code></td>
+<td>Top fractile income / wealth share</td>
+</tr>
+<tr class="even">
+<td><code>wid_percentile_ratio()</code></td>
+<td>Percentile ratio (e.g. P90/P10)</td>
+</tr>
+<tr class="odd">
+<td><code>wid_plot_timeseries()</code></td>
+<td>Time-series line chart</td>
+</tr>
+<tr class="even">
+<td><code>wid_plot_compare()</code></td>
+<td>Cross-country bar / point chart</td>
+</tr>
+<tr class="odd">
+<td><code>wid_plot_lorenz()</code></td>
+<td>Lorenz curve</td>
+</tr>
+<tr class="even">
+<td><code>wid_query()</code> / <code>wid_filter()</code> /
+<code>wid_fetch()</code></td>
+<td>Reusable query objects</td>
+</tr>
+<tr class="odd">
+<td><code>wid_set_key()</code></td>
+<td>Set API key</td>
+</tr>
+<tr class="even">
+<td><code>wid_cache_list()</code> / <code>wid_cache_clear()</code></td>
+<td>Cache management</td>
+</tr>
+</tbody>
+</table>
+<p>Full code dictionary: <code>vignette(&quot;code-dictionary&quot;)</code> · <a href="https://wid.world/codes-dictionary/">wid.world/codes-dictionary</a></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
