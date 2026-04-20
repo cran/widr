@@ -1,6 +1,6 @@
-ac5d516172f309465676f8dde89f8763 *DESCRIPTION
+82fbb3eba3ebfde5ee6239494ecd2441 *DESCRIPTION
 71be278a74e95d994aa6ee861ed4837a *NAMESPACE
-fa6f86d9a487f5add0f5272ea8749f7c *NEWS.md
+3b360288cf9adc86062f046de8a60307 *NEWS.md
 c82b42b1b39240e583cdbd7b973c8f70 *R/code.R
 41d39984957fda606ea1bb645ee1fb8a *R/concepts.R
 3024fada29663a4deb46cf570fe96f56 *R/data.R
@@ -10,16 +10,16 @@ c2dd08149109bcc53bd967d2bb88206b *R/plot.R
 d9042ef9a33203fba5ce2aebd6210fb9 *R/transforms.R
 75b8e8a5c43ee870b7972af67171a0b0 *R/widr.R
 9de3fba7a86069f449564372f841ddc0 *README.md
-6f0ff1f7441ff65bf22de965c4ab77af *build/vignette.rds
+c4a7d57b47face325320289266145c1b *build/vignette.rds
 535a73822f12806a54f1cd2da5454509 *data/wid_ages.rda
 08014774cd5c4c998916e1178b3d4897 *data/wid_concepts.rda
 e317cb135ceb30446d04da2902e7e8cb *data/wid_countries.rda
 36edb87ae96ddf6525b4e4af9c9f8ad8 *data/wid_percentiles.rda
 89dcd6c9fa40e854b0a465652e2c0490 *data/wid_pop_types.rda
 7f3fe80d7308235ed56f11a9ad78c6ae *data/wid_series_types.rda
-3456be1807876abc06d66bd402fbce29 *inst/doc/code-dictionary.R
-a6a50548420378368247536ec2ff5a65 *inst/doc/code-dictionary.Rmd
-aa2e593ff497bda844ccb1b1df80528c *inst/doc/code-dictionary.html
+c371845c81c0d516d6c689016f74ed82 *inst/doc/code-dictionary.R
+40c0435113ab75d9c1e1c167d80ff786 *inst/doc/code-dictionary.Rmd
+bedeb2911816459181fffa3d643a444f *inst/doc/code-dictionary.html
 6e108a0eae26cafe279ee289f38a80ec *inst/doc/widr.R
 cd453d8f0c4d99b403105b8fe2bf2a02 *inst/doc/widr.Rmd
 42b58643d5e64495ae2644286443ca67 *inst/doc/widr.html
@@ -62,5 +62,5 @@ a8c7da79db83c0bec4054bee1ef03a36 *tests/testthat/test-inequality.R
 95ec82943ad620dcd7cc538f21830b56 *tests/testthat/test-plot.R
 5b2cb06da50d8bdd0a74808cfe8b1814 *tests/testthat/test-transforms.R
 6d372ee601afa438dc269265cd0d7a17 *tests/testthat/test-widr.R
-a6a50548420378368247536ec2ff5a65 *vignettes/code-dictionary.Rmd
+40c0435113ab75d9c1e1c167d80ff786 *vignettes/code-dictionary.Rmd
 cd453d8f0c4d99b403105b8fe2bf2a02 *vignettes/widr.Rmd

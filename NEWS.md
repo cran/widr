@@ -1,3 +1,6 @@
+# widr 0.1.1
+* Rewrote `code-dictionary` vignette: features all WID Codes Dictionary sections and code tables, with `widr` function calls integrated throughout.
+
 # widr 0.1.0
 
 Initial CRAN release.
